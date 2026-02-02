@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title> Manipulation de filtr et recherche   </title>
+  <meta charset="UTF-8">
+  <meta name="author" content = "RATSIMBASON Fanantenana">
+  <meta name="description" content = "Concerne la manière pour faire des recherches et filtres " >
+</head>
+<body>
+  <header>
+    <img src="image/logoCY.png" width="200" alt="Logo de l'université">
+    <h1>les filtres en linux  </h1>
+    <nav>
+      <ul>
+        <li><a href = "index.html">Accueil</a></li>
+        <li><a href = "commandes.html">La Navigation </a></li>
+        <li><a href = "droits.html">Droit d'accès </a></li>
+        <li><a href = "recherche.html">Recherche & Filtres</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+  <main>
+    <section>
+      <h2>Filtres, Recherche et Compilation</h2>
+      <p>Cette partie traite de la manipulation de texte, de l'automatisation et du débogage.</p>
+
+      <h3>Les Filtres et Regex</h3>
+      <p><em><strong>Note :</strong> On peut rediriger la sortie d’une commande directement vers l’entrée d’une
+        autre commande  avec le pipe | ex : ls -R ~ | less </em></p>
+      <p>Les expressions régulières (ou regex) sont une manière de formaliser des  motifs à reconnaître dans du texte :</p>
+      <ul>
+        <li><strong>^</strong> : Début de ligne.</li>
+        <li><strong>$</strong> : Fin de ligne.</li>
+        <li><strong>.</strong> : N'importe quel caractère.</li>
+      </ul>
+
+      <table border="1">
+        <thead>
+        <tr>
+          <th>Commande</th> <th>Action</th> <th>Exemple</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>grep</strong></td>
+          <td>Rechercher un motif dans un fichier.</td>
+          <td>grep "motif" fichier</td>
+        </tr>
+        <tr>
+          <td><strong>sort</strong></td>
+          <td>Trier les lignes (ex: -n pour numérique).</td>
+          <td>sort -n fichier</td>
+        </tr>
+        <tr>
+          <td><strong>uniq</strong></td>
+          <td>Supprimer les doublons successifs.</td>
+          <td>sort fichier | uniq</td>
+        </tr>
+        <tr>
+          <td><strong> sed  </strong></td>
+          <td>Transformation et substitution de texte -E pour le mode etendue</td>
+          <td>sed -E "s/bon(jour|soir)/salut/g" monFichier.txt</td>
+        </tr>
+        <tr>
+          <td><strong>tr </strong></td>
+          <td>Remplacer des caractères par d'autres</td>
+          <td> echo "salut ça va ?" | tr "a-z" "A-Z"</td>
+        </tr>
+        <tr>
+          <td><strong>find </strong></td>
+          <td>Trouver un ou plusieurs fichiers selon différents critères. (-name,-regeex ,-type,-user)</td>
+          <td> find . -name "téou.txt"</td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <br>
+  <hr>
+  <footer>
+    <p><a href="#top">Haut de page</a></p>
+    <p>2026 - Site réalisé par RATSIMBASON Fanantenana dans le cadre de Développement Web.</p>
+    <p> Sources : Documents de cours L2-Informatique Zinedine GALOUZ CY Cergy Paris Université</p>
+  </footer>
+
+
+
+</body>
+</html>

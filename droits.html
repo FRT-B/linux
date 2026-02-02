@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title> Gestion des droit d'accès   </title>
+  <meta charset="UTF-8">
+  <meta name="author" content = "RATSIMBASON Fanantenana">
+  <meta name="description" content = "Cette partie parleras des différents drois et des commande associer" >
+</head>
+<body>
+  <header>
+    <img src="image/logoCY.png" width="200" alt="Logo de l'université">
+    <h1> Droit d'accès et manipulation fichiers </h1>
+    <nav>
+      <ul>
+        <li><a href = "index.html">Accueil</a></li>
+        <li><a href = "commandes.html">La Navigation </a></li>
+        <li><a href = "droits.html">Droit d'accès</a></li>
+        <li><a href = "recherche.html">Recherche & Filtres</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+  <main>
+    <section>
+      <h2> Gestion des utilisateurs et Groupes sous UNIX</h2>
+      <p>Sur un système UNIX, la gestion des accès repose sur une hiérarchie stricte <strong>d'utilisateurs et de groupes </strong>pour assurer la sécurité et la simplicité d'administration.</p>
+      <h3> Utilisateurs et Groupes :</h3>
+      <p>Les utilisateurs sont réunis dans des <strong>groupes</strong> pour faciliter l'attribution des permissions (ex: un groupe "Etudiants" plutôt que de gérer chaque élève individuellement).</p>
+      <ul>
+        <li><strong>Groupe Primaire :</strong>  Chaque utilisateur en possède un seul.</li>
+        <li><strong>Groupe Secondaire :</strong>  Chaque utilisateur en possède un seul.</li>
+      </ul>
+      <h3>Commandes Essentielles : </h3>
+      <p>Voici les commandes de base utile pour administrer un système </p>
+      <table border ="1">
+        <thead>
+          <tr>
+            <th> Commande </th>  <th> Action  </th> <th> Exemple </th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>adduser [nom] </strong></td>
+          <td>crée un utilisateur  ou ajouter un utilisateur a un groupe </td>
+          <td> sudo adduser marc ou sudo adduser marc prof </td>
+        </tr>
+        <tr>
+          <td><strong>addgroup [nom] </strong></td>
+          <td> crée un groupe </td>
+          <td> sudo addgroup prof </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <h3> Les Droits d'Accès (rwx) :</h3>
+      <p>Les droits portent sur 3 actions pour chaque fichier ou répertoire :</p>
+      <ul>
+        <li><strong>r (read) :</strong> lecture du contenu </li>
+        <li><strong>w (write) :</strong> écriture ou modification.</li>
+        <li><strong>x (execute) :</strong> exécution d'un fichier ou accès à un répertoire .</li>
+      </ul>
+
+      <p>Ces droits s'appliquent à 3 entités : <strong>u</strong> (propriétaire), <strong>g</strong> (groupe) et <strong>o</strong> (autres).</p>
+
+      <h3> Conversion Octale :</h3>
+      <p>On utilise <code>ls -l</code> pour voir les droits. Ils peuvent être convertis en base 8 :</p>
+      <table border="1">
+        <thead>
+        <tr>
+          <th>Droit</th> <th>Binaire</th> <th>Valeur</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>r </td> <td>100</td> <td>4</td>
+        </tr>
+        <tr>
+          <td>w </td> <td>010</td> <td>2</td>
+        </tr>
+        <tr>
+          <td>x </td> <td>001</td> <td>1</td>
+        </tr>
+        </tbody>
+      </table>
+      <p>Exemple : <strong>rwxr-xr--</strong> devient <strong>111 101 100</strong> en binaire, soit <strong>754</strong> en octal.</p>
+      <p>On utilise <strong>chmod</strong> [valeur droit ][nom fichier ] pour modifier les droit </p>
+      <h3> Identifiants Système (UID & GID) :</h3>
+      <p>Chaque entité est identifiée par un numéro unique :</p>
+      <ul>
+        <li><strong>UID(User ID)</strong>  Identifiant de l'utilisateur.</li>
+        <li><strong>GGID (Group ID) :</strong>  Identifiant du groupe.</li>
+        <li><strong>Le numéro 0 :</strong>  Toujours réservé au Superutilisateur (root).</li>
+      </ul>
+      <h3> Le superUtilisateurs:</h3>
+      <p> <strong>su (Substitute User) : </strong> Permet de changer d'utilisateur. Ex : <em> su louis </em></p>
+      <p> <strong>sudo (SuperUser Do) : </strong> Permet d'exécuter une seule commande avec les droits d'administrateur. <br> <em> Note : C'est la méthode la plus sécurisée et la plus recommandée au quotidien</em></p>
+      <img src="image/ilulstrationSUdo.png" width = "200" alt="illustration en meme sudo" >
+
+
+
+    </section>
+  </main>
+  <hr>
+  <footer>
+    <p><a href="#top">Haut de page</a></p>
+    <p>2026 - Site réalisé par RATSIMBASON Fanantenana dans le cadre de Développement Web.</p>
+    <p> Sources : Documents de cours L2-Informatique Zinedine GALOUZ CY Cergy Paris Université</p>
+  </footer>
+
+</body>
+</html>

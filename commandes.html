@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title> navigation et manipulation fichier  </title>
+  <meta charset="UTF-8">
+  <meta name="author" content = "RATSIMBASON Fanantenana">
+  <meta name="author" content = "Cette partie montre comment naviguer entre les fichiers et manipuler les fichiers   ">
+</head>
+<body>
+  <header>
+    <img src="image/logoCY.png" width="200" alt="Logo de l'université">
+    <h1>Naviguer dans le système linux et faire des manipulations basique de fichiers et dossier  </h1>
+    <nav>
+      <ul>
+        <li><a href = "index.html">Accueil</a></li>
+        <li><a href = "commandes.html">La Navigation </a></li>
+        <li><a href = "droits.html">Droit d'accès </a></li>
+        <li><a href = "recherche.html">Recherche & Filtres</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+  <main>
+    <section>
+      <h2>Système de fichiers :</h2>
+      <p>Les systèmes de fichiers UNIX sont <strong>hiérarchiques (arborescence)</strong> et ont une racine unique notée / </p>
+      <figure>
+        <img src="image/exempleabr.png" width="500" alt=" Logo du  système linux ">
+        <figcaption> Exemple : exemple d'arborescence de fichier </figcaption>
+      </figure>
+      <h2> Navigation dans le système </h2>
+      <p>Pour survivre en <strong> Linux </strong>, il faut savoir ou l'on se trouve ...</p>
+      <p>
+        Tout répertoire ou fichier peut être localisé par un chemin.
+        Un chemin <strong>absolu part de la racine de l’arborescence</strong> pour aller
+        jusqu’au fichier recherché il commence donc toujours par / .
+        <br>
+        Un chemin relatif part d’un endroit quelconque dans l’arborescence
+        <br>
+        le répertoire personnel est représenté par ~
+      </p>
+      <h3>Tableau récapitulatif:</h3>
+      <h4>Commande de navigation :</h4>
+      <table border = "1">
+        <thead>
+        <tr>
+          <th>Commande</th>
+          <th>Options</th>
+          <th>Action</th>
+          <th>Exemple</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>pwd</strong></td>
+          <td> </td>
+          <td>elle affiche le répertoire de travail dans lequel se trouve notre shel </td>
+          <td> pwd </td>
+        </tr>
+        <tr>
+          <td><strong>ls</strong></td>
+          <td>-l -a </td>
+          <td>Lister les fichiers d'un répertoires -l avec les détails et -a incluent les fichiers cahés</td>
+          <td> ls/home/useri </td>
+        </tr>
+        <tr>
+          <td><strong>man</strong></td>
+          <td> </td>
+          <td> La commande man affiche le manuel d’une commande</td>
+          <td> man ls </td>
+        </tr>
+        <tr>
+          <td><strong> cd</strong></td>
+          <td> </td>
+          <td>  La commande cd permet de changer de répertoire de travail</td>
+          <td>  cd /etc/apache </td>
+        </tr>
+        </tbody>
+      </table>
+      <article>
+        <h3>Conseils pour bien utiliser le shell</h3>
+        <p>Voici quelques astuces pour gagner du temps et éviter les erreurs lors de l'utilisation du shell :</p>
+        <ul>
+          <li>Utiliser la touche <strong>Tab</strong> pour l'autocomplétion des fichiers et dossiers.</li>
+          <li>Pour voir l'historique des commandes, tapez <strong>history</strong>.</li>
+          <li>Rediriger la sortie d'une commande vers un fichier avec <strong>></strong> ou <strong>>></strong>.</li>
+          <li>Utiliser <strong>Ctrl+C</strong> pour interrompre une commande qui tourne trop longtemps.</li>
+        </ul>
+      </article>
+      <h4>Commande de manipulation fichier :</h4>
+      <table border = "1">
+        <tbody>
+        <tr>
+          <td><strong> cat</strong></td>
+          <td> </td>
+          <td>affiche le contenu du fichier spécifié (chemin absolu ou relatif)</td>
+          <td>cat test.txt</td>
+        </tr>
+
+        <tr>
+          <td><strong>  touch</strong></td>
+          <td> </td>
+          <td>crée un fichier vide bonjour.c dans le répertoire de travail</td>
+          <td> touch ~/../mehdi/salut.c </td>
+        </tr>
+        <tr>
+          <td><strong>  cp </strong></td>
+          <td> -R </td>
+          <td> copie le fichier bonjour.c du répertoire de travail vers le chemin spécifié en 2ème argument -R pour un parcours récursif </td>
+          <td>  cp bonjour.c ../louis/bonjour.c </td>
+        </tr>
+        <tr>
+          <td><strong>  mv </strong></td>
+          <td>  </td>
+          <td>  déplace le fichier dont le chemin est donné en 1er
+            paramètre vers le chemin donné en 2ème paramètre (déplacer équivaut à renommer) </td>
+          <td>  mv bonjour.c coucou.c </td>
+        </tr>
+        <tr>
+          <td><strong>  rm </strong></td>
+          <td>-R </td>
+          <td> c supprime le fichier spécifié -R pour un dossier </td>
+          <td>  rm salutations.c  </td>
+        </tr>
+        <tr>
+          <td><strong>  mkdir </strong></td>
+          <td> -R </td>
+          <td>  crée le dossier vide au chemin spécifié (absolu ou relatif) </td>
+          <td>  mkdir videos </td>
+        </tr>
+        <tr>
+          <td><strong>  rmdir </strong></td>
+          <td>  </td>
+          <td>supprime le dossier indiqué (uniquement s’il est vide) </td>
+          <td>  rmdir videos </td>
+        </tr>
+        </tbody>
+
+      </table>
+      <aside>
+        <h3>Note :</h3>
+        <p>Les commandes <strong>rm</strong> et <strong>rmdir</strong> sont définitives. Soyez prudent pour éviter de supprimer des fichiers importants !</p>
+      </aside>
+      <h3> Ecrire sans interface graphique : </h3>
+      <p>  Il peut arriver que nous n’ayons accès à aucune interface graphique, exemples : un
+        serveur ou une machine à laquelle on accède à distance si on a aps des éditeru de texte comme gedit VSCOdee ou autre on peut utiliser des console comme <strong>Vim</strong> ou <strong>Nano</strong></p>
+      <p>Nano est plus simple à prendre en main mais Vim est plus complet</p>
+      <p><strong>Fonctionnement de Vim</strong></p>
+      <figure>
+        <img src = "image/vim.png" width="300" alt = "Vim" >
+        <figcaption> w : Enregistrer , q : Quitter , wq : les deux actions en même temps </figcaption>
+      </figure>
+
+    </section>
+  </main>
+  <hr>
+  <footer>
+    <p><a href="#top">Haut de page</a></p>
+    <p>2026 - Site réalisé par RATSIMBASON Fanantenana dans le cadre de Développement Web.</p>
+    <p> Sources : Documents de cours L2-Informatique Zinedine GALOUZ CY Cergy Paris Université</p>
+  </footer>
+
+</body>
+</html>
